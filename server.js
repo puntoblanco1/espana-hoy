@@ -5,10 +5,9 @@ const app = express();
 
 app.use(express.json());
 
-// Explicit ads.txt route for AdSense crawler
+// Ads.txt (managed by AdsTxtManager) - must precede static middleware
 app.get('/ads.txt', (req, res) => {
-  res.setHeader('Content-Type', 'text/plain');
-  res.send('google.com, pub-1741541929933036, DIRECT, f08c47fec0942fa0\n');
+  res.redirect(301, 'https://srv.adstxtmanager.com/19390/espaniaalyoum.com');
 });
 
 app.use(express.static(path.join(__dirname, 'public'), { index: false }));
